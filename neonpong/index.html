@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Neon Pong — jogue grátis no Android</title>
+<meta name="description" content="O pong neon que virou aventura: 70 fases de Blocos, 10 chefes, partidas rápidas contra a IA e trilha synthwave. Grátis para Android.">
+<meta property="og:title" content="Neon Pong — Rebata. Quebre. Derrote o chefe.">
+<meta property="og:description" content="70 fases, 10 chefes, 5 modos. Grátis no Google Play.">
+<meta property="og:image" content="https://techofstrites.com.br/neonpong/img/chefe.jpg">
+<meta property="og:url" content="https://techofstrites.com.br/neonpong/">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&amp;family=Rajdhani:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#07041a}
+a{color:#00e5ff}a:hover{color:#7ff3ff}
+.np-phone{border-radius:34px;border:3px solid rgba(0,229,255,.55);box-shadow:0 0 0 6px #0d0828,0 0 48px rgba(0,229,255,.35),0 0 90px rgba(255,43,214,.25);overflow:hidden;background:#000}
+.np-card{border-radius:20px;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02));border:1px solid rgba(255,255,255,.12)}
+.np-cta{transition:transform .15s ease, box-shadow .15s ease}
+.np-cta:hover{transform:translateY(-2px);box-shadow:0 0 0 2px #00e5ff,0 0 36px rgba(0,229,255,.6)}
+.np-arena{box-shadow:inset 0 0 0 1px rgba(0,229,255,.55),inset 0 0 0 7px rgba(11,6,38,1),inset 0 0 0 8px rgba(255,43,214,.55),0 0 60px rgba(0,229,255,.18),0 0 120px rgba(255,43,214,.15)}
+.np-grid{position:absolute;left:-20%;right:-20%;bottom:-40px;height:230px;background-image:linear-gradient(rgba(255,43,214,.45) 1px,transparent 1px),linear-gradient(90deg,rgba(0,229,255,.35) 1px,transparent 1px);background-size:60px 40px;transform:perspective(300px) rotateX(58deg);transform-origin:bottom;mask-image:linear-gradient(to top,#000 10%,transparent 90%);-webkit-mask-image:linear-gradient(to top,#000 10%,transparent 90%);pointer-events:none}
+.np-stat{display:flex;flex-direction:column;align-items:center;padding:12px 6px;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#c9c3ef;font-weight:600;font-size:15px}
+.np-pulse{animation:npPulse 2.4s ease-in-out infinite}
+@keyframes npPulse{0%,100%{box-shadow:0 0 18px rgba(0,229,255,.45)}50%{box-shadow:0 0 34px rgba(255,43,214,.7)}}
+.np-float{animation:npFloat 4s ease-in-out infinite}
+@keyframes npFloat{0%,100%{margin-top:0}50%{margin-top:-10px}}
+@media (prefers-reduced-motion:reduce){.np-pulse,.np-float{animation:none}}
+</style>
+</head>
+<body>
+<div style="min-height: 100vh; background: radial-gradient(1200px 700px at 78% 8%, rgba(255,43,214,.22), transparent 60%), radial-gradient(1000px 600px at 10% 30%, rgba(0,229,255,.18), transparent 60%), #07041a; color: #e9e6ff; font-family: 'Rajdhani', system-ui, sans-serif; font-size: 19px; line-height: 1.5">
+
+<!-- topo -->
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#inicio" style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #ffffff">
+<img src="img/icon.png" alt="" style="width: 44px; height: 44px; border-radius: 12px">
+<span style="font-family: 'Russo One', sans-serif; font-size: 22px; letter-spacing: .5px">Neon Pong</span>
+</a>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px; font-weight: 600">
+<a href="#modos" style="color: #c9c3ef; text-decoration: none">Modos</a>
+<a href="#chefes" style="color: #c9c3ef; text-decoration: none">Chefes</a>
+<a href="#recursos" style="color: #c9c3ef; text-decoration: none">Recursos</a>
+<a class="np-cta" href="https://play.google.com/store/apps/details?id=com.techofstrites.neonpong" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px; background: #00e5ff; color: #07041a; text-decoration: none; font-weight: 700">Baixar grátis</a>
+</nav>
+</header>
+
+<!-- hero -->
+<section id="inicio" style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 80px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<img src="img/logo.png" alt="Neon Pong" style="width: 100%; max-width: 420px; height: auto">
+<h1 style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(40px, 5vw, 64px); line-height: 1.05; color: #ffffff">Rebata. Quebre.<br><span style="color: #ff2bd6">Derrote o chefe.</span></h1>
+<p style="margin: 0; font-size: 22px; color: #c9c3ef; max-width: 520px">O pong neon que virou aventura: 70 fases de Blocos, 10 chefes com poderes, partidas rápidas contra a IA e uma trilha synthwave feita para o jogo.</p>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px">
+<a class="np-cta" href="https://play.google.com/store/apps/details?id=com.techofstrites.neonpong" style="display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px; border-radius: 16px; background: linear-gradient(90deg, #ff2bd6, #8a2bff); color: #ffffff; text-decoration: none">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="#ffffff"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.1"><span style="font-size: 14px; font-weight: 600; opacity: .9">Disponível no</span><span style="font-family: 'Russo One', sans-serif; font-size: 22px">Google Play</span></span>
+</a>
+<span style="color: #9e97c9; font-weight: 600">Grátis · Android · v0.66</span>
+</div>
+</div>
+<div style="flex: 1 1 460px; min-width: 0; display: flex; justify-content: center; align-items: flex-end; gap: 24px">
+<div class="np-phone" style="width: 230px; transform: translateY(24px) rotate(-4deg)"><img src="img/home.jpg" alt="Tela inicial do Neon Pong" style="display: block; width: 100%; height: auto"></div>
+<div class="np-phone" style="width: 260px; transform: rotate(3deg)"><img src="img/chefe.jpg" alt="Partida de Blocos contra o Rei dos Blocos" style="display: block; width: 100%; height: auto"></div>
+</div>
+</section>
+
+<!-- modos -->
+<section id="modos" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 720px">
+<span style="color: #00e5ff; font-weight: 700; letter-spacing: 3px; font-size: 15px">MODOS DE JOGO</span>
+<h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(30px, 3.4vw, 44px); color: #ffffff; line-height: 1.15">Um jogo, cinco jeitos de jogar</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 20px">
+<div class="np-card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(0,229,255,.5)">
+<span style="font-family: 'Russo One', sans-serif; font-size: 24px; color: #00e5ff">Blocos</span>
+<p style="margin: 0; color: #c9c3ef">Destrua todos os blocos em 70 fases cada vez diferentes, com mundos, estrelas e um chefe no fim de cada mundo.</p>
+</div>
+<div class="np-card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(255,43,214,.5)">
+<span style="font-family: 'Russo One', sans-serif; font-size: 24px; color: #ff2bd6">Clássico</span>
+<p style="margin: 0; color: #c9c3ef">O pong de sempre: primeiro a 7 pontos contra a IA, em três dificuldades.</p>
+</div>
+<div class="np-card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(255,170,0,.5)">
+<span style="font-family: 'Russo One', sans-serif; font-size: 24px; color: #ffb020">Contra o Tempo</span>
+<p style="margin: 0; color: #c9c3ef">90 segundos. Mais pontos vence; empate vai para a morte súbita.</p>
+</div>
+<div class="np-card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(60,255,160,.45)">
+<span style="font-family: 'Russo One', sans-serif; font-size: 24px; color: #3cffa0">Sobrevivência</span>
+<p style="margin: 0; color: #c9c3ef">Obstáculos e alvos de bônus, 3 vidas — e a bola só acelera. Até onde você vai?</p>
+</div>
+<div class="np-card" style="padding: 24px; display: flex; flex-direction: column; gap: 10px; border-color: rgba(255,214,0,.45)">
+<span style="font-family: 'Russo One', sans-serif; font-size: 24px; color: #ffd600">Strites Blocos</span>
+<p style="margin: 0; color: #c9c3ef">Para quem zerou o Blocos: fases criadas por jogadores e um editor para montar as suas.</p>
+</div>
+</div>
+</section>
+
+<!-- chefes -->
+<section id="chefes" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 8px; max-width: 760px">
+<span style="color: #ff2bd6; font-weight: 700; letter-spacing: 3px; font-size: 15px">CHEFÕES</span>
+<h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(30px, 3.4vw, 44px); color: #ffffff; line-height: 1.15">Dez chefes, cada um com seus golpes</h2>
+<p style="margin: 0; color: #c9c3ef">Escudos, bombas, chuva de raios e fúria. Todo dia um deles volta como Chefe do Dia, com estrelas de prêmio.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 16px">
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="img/chefe_rei_dos_blocos.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffffff">Rei dos Blocos</figcaption></figure>
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="img/chefe_rei_das_bombas.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffffff">Rei das Bombas</figcaption></figure>
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="img/chefe_senhor_do_gelo.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffffff">Senhor do Gelo</figcaption></figure>
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="img/chefe_colosso.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffffff">Colosso</figcaption></figure>
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px"><img src="img/chefe_dragao_real.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffffff">Dragão Real</figcaption></figure>
+<figure class="np-card" style="margin: 0; padding: 18px; display: flex; flex-direction: column; align-items: center; gap: 10px; border-color: rgba(255,196,0,.6)"><img src="img/chefe_mestre_dos_blocos.png" alt="" style="width: 100%; max-width: 160px; height: 104px; object-fit: contain"><figcaption style="font-weight: 700; color: #ffc400">Mestre dos Blocos</figcaption></figure>
+</div>
+</section>
+
+<!-- recursos -->
+<section id="recursos" style="max-width: 1200px; margin: 0 auto; padding: 60px 24px; display: flex; flex-wrap: wrap; align-items: center; gap: 48px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<span style="color: #00e5ff; font-weight: 700; letter-spacing: 3px; font-size: 15px">NOVIDADES DA v0.66</span>
+<h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(30px, 3.4vw, 44px); color: #ffffff; line-height: 1.15">Mais neon em cada detalhe</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px">
+<div style="display: flex; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ff2bd6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg><div><strong style="color: #ffffff">Trilha sonora nova</strong><br><span style="color: #c9c3ef">Uma música para cada modo e chefe, com controle de volume.</span></div></div>
+<div style="display: flex; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00e5ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><rect x="5" y="2" width="14" height="20" rx="3"></rect><path d="M11 18h2"></path></svg><div><strong style="color: #ffffff">Tela cheia</strong><br><span style="color: #c9c3ef">O jogo usa a tela toda dos celulares mais altos.</span></div></div>
+<div style="display: flex; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#ffc400" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><path d="M12 2l2.4 6.9H22l-6 4.4 2.3 7L12 16l-6.3 4.3 2.3-7-6-4.4h7.6z"></path></svg><div><strong style="color: #ffffff">Botões com vida</strong><br><span style="color: #c9c3ef">Efeito neon a cada toque e fundo animado.</span></div></div>
+<div style="display: flex; gap: 14px"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#3cffa0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none"><circle cx="12" cy="12" r="9"></circle><path d="M8 12h8M12 8v8"></path></svg><div><strong style="color: #ffffff">Personalize tudo</strong><br><span style="color: #c9c3ef">Temas, bolas, raquetes e rastros na Loja, com estrelas do jogo.</span></div></div>
+</div>
+</div>
+<div style="flex: 1 1 420px; min-width: 0; display: flex; justify-content: center; gap: 20px">
+<div class="np-phone" style="width: 200px"><img src="img/modos.jpg" alt="Seletor de modos" style="display: block; width: 100%; height: auto"></div>
+<div class="np-phone" style="width: 200px; margin-top: 48px"><img src="img/loja.jpg" alt="Loja de personalização" style="display: block; width: 100%; height: auto"></div>
+</div>
+</section>
+
+<!-- chamada final -->
+<section style="max-width: 1200px; margin: 0 auto; padding: 60px 24px 90px">
+<div class="np-arena" style="position: relative; overflow: hidden; border-radius: 32px; padding: 64px 56px; display: flex; flex-wrap: wrap; align-items: center; gap: 40px; background: radial-gradient(700px 380px at 80% 30%, rgba(255,43,214,.28), transparent 65%), radial-gradient(600px 360px at 10% 90%, rgba(0,229,255,.22), transparent 65%), #0b0626">
+<div class="np-grid" aria-hidden="true"></div>
+<div style="position: relative; flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 22px">
+<span style="align-self: flex-start; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(255,196,0,.7); color: #ffc400; font-weight: 700; letter-spacing: 2px; font-size: 14px">FASE 1 · MUNDO 1</span>
+<h2 style="margin: 0; font-family: 'Russo One', sans-serif; font-size: clamp(34px, 4.2vw, 58px); line-height: 1.02; color: #ffffff; text-shadow: 0 0 24px rgba(0,229,255,.45)">Pronto para a<br><span style="color: #00e5ff">primeira rebatida?</span></h2>
+<p style="margin: 0; font-size: 21px; color: #d8d2fb; max-width: 470px">O Mestre dos Blocos está esperando no fim do caminho. Comece pela fase 1 do Blocos — é grátis.</p>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; max-width: 520px">
+<div class="np-stat"><strong style="font-family: 'Russo One', sans-serif; font-size: 30px; color: #00e5ff">70</strong><span>fases</span></div>
+<div class="np-stat"><strong style="font-family: 'Russo One', sans-serif; font-size: 30px; color: #ff2bd6">10</strong><span>chefes</span></div>
+<div class="np-stat"><strong style="font-family: 'Russo One', sans-serif; font-size: 30px; color: #3cffa0">5</strong><span>modos</span></div>
+<div class="np-stat"><strong style="font-family: 'Russo One', sans-serif; font-size: 30px; color: #ffc400">0</strong><span>reais</span></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 18px; margin-top: 6px">
+<a class="np-cta np-pulse" href="https://play.google.com/store/apps/details?id=com.techofstrites.neonpong" style="display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 18px; background: linear-gradient(90deg, #00e5ff, #ff2bd6); color: #07041a; text-decoration: none">
+<svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3.5v17l14-8.5z" fill="#07041a"></path></svg>
+<span style="display: flex; flex-direction: column; line-height: 1.05"><span style="font-size: 14px; font-weight: 700">Baixar no</span><span style="font-family: 'Russo One', sans-serif; font-size: 23px">Google Play</span></span>
+</a>
+<span style="color: #9e97c9; font-weight: 600">Android · sem cadastro</span>
+</div>
+</div>
+<div aria-hidden="true" style="position: relative; flex: 1 1 380px; min-width: 0; height: 380px">
+<div style="position: absolute; left: 50%; top: 0; width: 330px; height: 190px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(255,196,0,.35), transparent)"></div>
+<img src="img/chefe_mestre_dos_blocos.png" alt="" class="np-float" style="position: absolute; left: 50%; top: 18px; width: 320px; height: 150px; object-fit: contain; transform: translateX(-50%); filter: drop-shadow(0 0 18px rgba(255,196,0,.55))">
+<div style="position: absolute; left: 30%; top: 196px; width: 150px; height: 6px; border-radius: 6px; transform: rotate(-58deg); transform-origin: left center; background: linear-gradient(90deg, rgba(255,43,214,0), rgba(255,43,214,.9))"></div>
+<div class="np-ball" style="position: absolute; left: calc(30% + 70px); top: 150px; width: 26px; height: 26px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffffff, #ff9af0 40%, #ff2bd6 75%); box-shadow: 0 0 18px #ff2bd6, 0 0 40px rgba(255,43,214,.7)"></div>
+<div style="position: absolute; left: 50%; bottom: 46px; width: 190px; height: 22px; transform: translateX(-50%); border-radius: 12px; background: linear-gradient(180deg, #8ff6ff, #00b8d4); box-shadow: 0 0 0 3px rgba(255,43,214,.9), 0 0 26px #00e5ff, 0 0 60px rgba(0,229,255,.6)"></div>
+<div style="position: absolute; left: 50%; bottom: 20px; width: 260px; height: 18px; transform: translateX(-50%); background: radial-gradient(closest-side, rgba(0,229,255,.45), transparent)"></div>
+</div>
+</div>
+</section>
+
+<footer style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: #8f88bd; font-size: 16px; border-top: 1px solid rgba(255,255,255,.1)">
+<span>© 2026 Tech of Strites (ToS²) · Neon Pong</span>
+<span><a href="https://techofstrites.com.br/" style="color:#c9c3ef">Tech of Strites</a> · <a href="https://cesarquadros.github.io/neonpong-privacidade/" style="color:#c9c3ef">Política de privacidade</a></span>
+</footer>
+</div>
+</body>
+</html>
